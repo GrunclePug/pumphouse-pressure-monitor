@@ -1,0 +1,104 @@
+# Pump House Monitor - starting ESPHome config
+# Board: Olimex ESP32-POE-ISO (wired Ethernet)
+# ADC:   Adafruit ADS1115 #1085 (STEMMA QT version) on the STEMMA QT cable
+# Sensors: 4-20 mA, 0-100 psig, through 150 ohm resistors (0.60-3.00 V)
+#   A0 = Sensor 1 Well, A1 = Sensor 2 Booster inlet, A2 = Sensor 3 House, A3 = spare
+
+esphome:
+  name: pumphouse
+  friendly_name: Pump House
+
+esp32:
+  board: esp32-poe-iso
+
+ethernet:                 # Olimex ESP32-POE-ISO
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk_mode: GPIO17_OUT    # newer ESPHome may want the newer "clk:" form; see ESPHome Ethernet docs
+  phy_addr: 0
+  power_pin: GPIO12
+
+api:
+  encryption:
+    key: !secret api_key
+ota:
+  - platform: esphome
+    password: !secret ota_password
+logger:
+
+i2c:                      # STEMMA QT cable: SDA -> GPIO13, SCL -> GPIO16
+  sda: GPIO13
+  scl: GPIO16
+
+ads1115:
+  - address: 0x48         # factory default on the STEMMA QT version
+
+one_wire:
+  - platform: gpio
+    pin: GPIO4            # DS18B20 data, 4.7k pull-up to 3.3V
+
+sensor:
+  - platform: ads1115
+    multiplexer: A0_GND
+    gain: 4.096
+    name: "Well Pressure"
+    id: p_well
+    update_interval: 500ms
+    unit_of_measurement: psi
+    device_class: pressure
+    accuracy_decimals: 1
+    filters: &psi
+      - calibrate_linear:
+          - 0.60 -> 0.0     # 4 mA  x 150 ohm
+          - 3.00 -> 100.0   # 20 mA x 150 ohm
+      - sliding_window_moving_average:
+          window_size: 4
+          send_every: 4
+
+  - platform: ads1115
+    multiplexer: A1_GND
+    gain: 4.096
+    name: "Booster Inlet Pressure"
+    id: p_inlet
+    update_interval: 500ms
+    unit_of_measurement: psi
+    device_class: pressure
+    accuracy_decimals: 1
+    filters: *psi
+
+  - platform: ads1115
+    multiplexer: A2_GND
+    gain: 4.096
+    name: "House Pressure"
+    id: p_house
+    update_interval: 500ms
+    unit_of_measurement: psi
+    device_class: pressure
+    accuracy_decimals: 1
+    filters: *psi
+
+  - platform: template
+    name: "Filter Pressure Drop"
+    unit_of_measurement: psi
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: return id(p_well).state - id(p_inlet).state;
+
+  - platform: dallas_temp
+    name: "Pump House Temperature"
+    update_interval: 60s
+
+binary_sensor:            # a broken wire reads about -25 psi
+  - platform: template
+    name: "Well Sensor Fault"
+    device_class: problem
+    lambda: return id(p_well).state < -5;
+  - platform: template
+    name: "Booster Inlet Sensor Fault"
+    device_class: problem
+    lambda: return id(p_inlet).state < -5;
+  - platform: template
+    name: "House Sensor Fault"
+    device_class: problem
+    lambda: return id(p_house).state < -5;
