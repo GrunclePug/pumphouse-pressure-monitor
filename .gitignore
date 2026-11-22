@@ -1,0 +1,20 @@
+# Build output
+.build/
+build/
+.esphome/
+
+# Secrets
+.env
+secrets.yaml
+
+# Local captures
+*.log
+*.err
+
+# Home Assistant backups
+*.tar
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
