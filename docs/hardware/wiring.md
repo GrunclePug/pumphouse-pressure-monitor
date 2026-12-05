@@ -24,6 +24,8 @@ Confirm GPIO13, GPIO16 and GPIO4 against Olimex's pin map for the board revision
 
 Each sensor is a 2-wire current loop from the 24 V supply, through the sensor, into a 150 Ω resistor to ground. 4–20 mA through 150 Ω gives 0.60–3.00 V, which the ADS1115 reads.
 
+![One sensor's wiring, from the pipe tee to the box](images/sensor-wiring.png)
+
 ```
 CURRENT LOOP (repeat for each sensor)
   24V (+) ──► Sensor (+)
