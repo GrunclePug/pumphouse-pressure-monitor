@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>:root{--foreground:#1f2328;--muted-foreground:#6b7280;--background:#ffffff;--card:#ffffff;--secondary:#eef0f3;--muted:#f3f4f6;--border:#d1d5db;--primary:#2563eb;--destructive:#dc2626;--success:#16a34a;--warning:#f59e0b;--chart-1:#2563eb;--font-sans:"Segoe UI",system-ui,sans-serif;} body{background:#fff;color:#1f2328;margin:24px auto;max-width:900px;padding:0 16px;}</style><style>
+  .wrap { font-family: var(--font-sans); color: var(--foreground); }
+  p.lead { margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
+  svg { width: 100%; height: auto; display: block; }
+  .t { fill: var(--foreground); }
+  .m { fill: var(--muted-foreground); }
+  .b { font-weight: 600; }
+  .box { fill: var(--card); stroke: var(--muted-foreground); stroke-width: 1.5; }
+  .blk { fill: var(--secondary); stroke: var(--muted-foreground); stroke-width: 1.2; }
+  .pos { stroke: var(--destructive); stroke-width: 3.5; fill: none; }
+  .neg { stroke: var(--foreground); stroke-width: 3.5; fill: none; }
+  .gen { stroke: var(--muted-foreground); stroke-width: 2.5; fill: none; }
+  .shd { stroke: var(--muted-foreground); stroke-width: 2.5; stroke-dasharray: 6 5; fill: none; }
+  .acc { fill: var(--primary); }
+  .dot { fill: var(--foreground); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="lead">Each sensor's two wires land on <b>screw terminal blocks on the DIN rail</b>, the same kind you'd use in a panel. Everything else in the box connects from those terminals.</p>
+<svg viewBox="0 0 1140 720" role="img" aria-label="Sensor wiring into the pump house box">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted-foreground)"/></marker>
+  </defs>
+
+  <!-- enclosure -->
+  <rect x="230" y="30" width="730" height="500" rx="14" fill="none" stroke="var(--muted-foreground)" stroke-width="2"/>
+  <text x="940" y="60" text-anchor="end" font-size="19" class="t b">Pump house box</text>
+
+  <!-- 120V in -->
+  <path class="gen" d="M405 8 V72"/>
+  <text x="415" y="22" font-size="16" class="m">120V in</text>
+
+  <!-- power supply -->
+  <rect class="box" x="250" y="72" width="180" height="88" rx="6"/>
+  <text x="340" y="100" text-anchor="middle" font-size="18" class="t b">24V power supply</text>
+  <text x="340" y="122" text-anchor="middle" font-size="15" class="m">Mean Well HDR-15-24</text>
+  <text x="300" y="152" text-anchor="middle" font-size="14" class="m">+V</text>
+  <text x="348" y="152" text-anchor="middle" font-size="14" class="m">–V</text>
+
+  <!-- 24V to converter -->
+  <path class="gen" d="M430 100 H738" marker-end="url(#arr)"/>
+  <text x="585" y="90" text-anchor="middle" font-size="15" class="m">24V</text>
+  <rect class="box" x="740" y="72" width="170" height="64" rx="6"/>
+  <text x="825" y="100" text-anchor="middle" font-size="18" class="t b">24V → 5V</text>
+  <text x="825" y="122" text-anchor="middle" font-size="15" class="m">converter</text>
+  <path class="gen" d="M825 136 V228" marker-end="url(#arr)"/>
+  <text x="835" y="188" font-size="15" class="m">5V</text>
+
+  <!-- ADS1115 -->
+  <rect class="box" x="520" y="240" width="170" height="80" rx="6"/>
+  <text x="605" y="268" text-anchor="middle" font-size="18" class="t b">ADS1115</text>
+  <text x="605" y="288" text-anchor="middle" font-size="15" class="m">reads the voltage</text>
+  <text x="545" y="313" text-anchor="middle" font-size="13" class="t b">A0</text>
+  <text x="580" y="313" text-anchor="middle" font-size="13" class="m">A1</text>
+  <text x="615" y="313" text-anchor="middle" font-size="13" class="m">A2</text>
+  <text x="650" y="313" text-anchor="middle" font-size="13" class="m">A3</text>
+  <text x="560" y="365" font-size="15" class="m">A1, A2 ← sensors 2 &amp; 3</text>
+
+  <!-- ESP32 -->
+  <path class="gen" d="M690 280 H738" marker-end="url(#arr)"/>
+  <text x="714" y="270" text-anchor="middle" font-size="13" class="m">4 wires</text>
+  <rect class="box" x="740" y="230" width="170" height="100" rx="6"/>
+  <text x="825" y="262" text-anchor="middle" font-size="18" class="t b">ESP32 board</text>
+  <text x="825" y="284" text-anchor="middle" font-size="15" class="m">Olimex POE-ISO</text>
+  <rect x="898" y="300" width="16" height="20" fill="var(--muted-foreground)"/>
+  <path class="gen" d="M914 310 H1128" marker-end="url(#arr)"/>
+  <text x="972" y="298" font-size="15" class="m">to ToughSwitch</text>
+
+  <!-- DIN rail + highlight -->
+  <rect x="268" y="392" width="504" height="86" rx="8" fill="var(--primary)" fill-opacity="0.10" stroke="var(--primary)" stroke-width="2"/>
+  <rect x="272" y="428" width="496" height="14" fill="var(--muted-foreground)" fill-opacity="0.35"/>
+  <text x="788" y="420" font-size="18" class="acc b">Terminal blocks</text>
+  <text x="788" y="442" font-size="16" class="t">sensor wires</text>
+  <text x="788" y="462" font-size="16" class="t">land here</text>
+
+  <!-- sensor 1 blocks: + COM SIG -->
+  <g>
+    <rect class="blk" x="278" y="400" width="44" height="70" rx="3"/>
+    <rect class="blk" x="326" y="400" width="44" height="70" rx="3"/>
+    <rect class="blk" x="374" y="400" width="44" height="70" rx="3"/>
+    <circle cx="300" cy="410" r="4.5" class="dot" fill-opacity="0.5"/><circle cx="300" cy="460" r="4.5" class="dot" fill-opacity="0.5"/>
+    <circle cx="348" cy="410" r="4.5" class="dot" fill-opacity="0.5"/><circle cx="348" cy="460" r="4.5" class="dot" fill-opacity="0.5"/>
+    <circle cx="396" cy="410" r="4.5" class="dot" fill-opacity="0.5"/><circle cx="396" cy="460" r="4.5" class="dot" fill-opacity="0.5"/>
+    <text x="300" y="440" text-anchor="middle" font-size="14" class="t b">+24V</text>
+    <text x="348" y="440" text-anchor="middle" font-size="14" class="t b">COM</text>
+    <text x="396" y="440" text-anchor="middle" font-size="14" class="t b">SIG</text>
+  </g>
+  <!-- sensors 2 and 3 (same) -->
+  <g opacity="0.45">
+    <rect class="blk" x="448" y="400" width="44" height="70" rx="3"/>
+    <rect class="blk" x="496" y="400" width="44" height="70" rx="3"/>
+    <rect class="blk" x="544" y="400" width="44" height="70" rx="3"/>
+    <rect class="blk" x="618" y="400" width="44" height="70" rx="3"/>
+    <rect class="blk" x="666" y="400" width="44" height="70" rx="3"/>
+    <rect class="blk" x="714" y="400" width="44" height="70" rx="3"/>
+  </g>
+  <text x="518" y="500" text-anchor="middle" font-size="15" class="m">Sensor 2 (same)</text>
+  <text x="688" y="500" text-anchor="middle" font-size="15" class="m">Sensor 3 (same)</text>
+
+  <!-- internal wiring -->
+  <path class="pos" d="M300 160 V400"/>
+  <path class="neg" d="M348 160 V400"/>
+  <!-- 150 ohm SIG -> COM -->
+  <path class="neg" style="stroke-width:2.5" d="M396 400 V372 H386 l-4 -6 l-6 12 l-6 -12 l-6 12 l-6 -12 l-4 6 H348"/>
+  <text x="372" y="356" text-anchor="middle" font-size="15" class="t b">150 Ω</text>
+  <!-- SIG -> 1k -> A0 -->
+  <path class="neg" style="stroke-width:2.5" d="M396 372 V345 H455 l4 -6 l6 12 l6 -12 l6 12 l6 -12 l6 12 l4 -6 H545 V320"/>
+  <text x="474" y="330" text-anchor="middle" font-size="15" class="t b">1 kΩ</text>
+  <circle cx="396" cy="372" r="5" class="dot"/>
+  <circle cx="348" cy="372" r="5" class="dot"/>
+
+  <!-- field wiring -->
+  <rect x="222" y="480" width="16" height="40" rx="3" fill="var(--muted-foreground)"/>
+  <path class="pos" d="M238 488 H300 V470"/>
+  <path class="shd" d="M238 500 H348 V470"/>
+  <path class="neg" d="M238 512 H396 V470"/>
+
+  <!-- cable + sensor outside -->
+  <path d="M120 550 V500 H222" fill="none" stroke="var(--muted-foreground)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="486" font-size="16" class="m">shielded cable</text>
+  <rect class="blk" x="95" y="550" width="50" height="34" rx="4"/>
+  <text x="120" y="573" text-anchor="middle" font-size="13" class="t">1+ 2–</text>
+  <rect x="102" y="584" width="36" height="56" rx="4" fill="var(--muted-foreground)" fill-opacity="0.55"/>
+  <rect x="106" y="640" width="28" height="18" rx="3" fill="var(--destructive)" fill-opacity="0.7"/>
+  <rect x="113" y="658" width="14" height="22" fill="var(--muted-foreground)" fill-opacity="0.55"/>
+  <rect x="20" y="680" width="200" height="24" rx="4" fill="var(--muted-foreground)" fill-opacity="0.35"/>
+  <text x="160" y="600" font-size="18" class="t b">Pressure sensor</text>
+  <text x="160" y="622" font-size="15" class="m">plug: pin 1 = +, pin 2 = –</text>
+  <text x="150" y="655" font-size="15" class="m">¼" ball valve</text>
+  <text x="230" y="698" font-size="15" class="m">1" pipe tee</text>
+
+  <!-- legend -->
+  <g font-size="15">
+    <path class="pos" d="M600 580 H640"/><text x="652" y="585" class="t">+24V out to sensor</text>
+    <path class="neg" d="M600 610 H640"/><text x="652" y="615" class="t">signal back from sensor</text>
+    <path class="shd" d="M600 640 H640"/><text x="652" y="645" class="t">shield, grounded at box end only</text>
+    <circle cx="620" cy="670" r="5" class="dot"/><text x="652" y="675" class="t">wires joined (crossings without a dot don't touch)</text>
+    <text x="600" y="705" class="m">All grounds (–) in the box tie to COM.</text>
+  </g>
+</svg>
+</div>
+</body>
+</html>

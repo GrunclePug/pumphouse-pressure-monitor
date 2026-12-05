@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>:root{--foreground:#1f2328;--muted-foreground:#6b7280;--background:#ffffff;--card:#ffffff;--secondary:#eef0f3;--muted:#f3f4f6;--border:#d1d5db;--primary:#2563eb;--destructive:#dc2626;--success:#16a34a;--warning:#f59e0b;--chart-1:#2563eb;--font-sans:"Segoe UI",system-ui,sans-serif;} body{background:#fff;color:#1f2328;margin:24px auto;max-width:900px;padding:0 16px;}</style><style>
+  .wrap { font-family: var(--font-sans); color: var(--foreground); }
+  p.lead { margin: 0 0 8px; font-size: 13.5px; line-height: 1.45; color: var(--muted-foreground); }
+  svg { width: 100%; height: auto; display: block; }
+  .t { fill: var(--foreground); }
+  .m { fill: var(--muted-foreground); }
+  .b { font-weight: 600; }
+  .board { fill: var(--chart-1); fill-opacity: 0.16; stroke: var(--chart-1); stroke-width: 2; }
+  .term { fill: var(--success); fill-opacity: 0.45; stroke: var(--success); stroke-width: 1.5; }
+  .pad { fill: var(--warning); fill-opacity: 0.75; }
+  .hole { fill: var(--background); stroke: var(--warning); stroke-width: 5; }
+  .sock { fill: var(--card); stroke: var(--muted-foreground); stroke-width: 1.5; }
+  .stub { stroke: var(--foreground); stroke-width: 2; fill: none; }
+  .screw { fill: var(--muted-foreground); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="lead">Top view of the current Adafruit ADS1115 (STEMMA QT version), drawn about 6× real size. The real board is 1.0 × 0.7 in.</p>
+<svg viewBox="0 0 900 500" role="img" aria-label="ADS1115 with screw terminals on the input row and a STEMMA QT cable to the ESP32">
+  <!-- board -->
+  <rect class="board" x="330" y="90" width="400" height="280" rx="22"/>
+  <circle class="hole" cx="362" cy="122" r="15"/><circle class="hole" cx="698" cy="122" r="15"/>
+  <circle class="hole" cx="362" cy="338" r="15"/><circle class="hole" cx="698" cy="338" r="15"/>
+
+  <!-- chip -->
+  <rect x="550" y="205" width="56" height="48" rx="3" fill="var(--foreground)" fill-opacity="0.8"/>
+  <text x="470" y="236" text-anchor="middle" font-size="16" class="t b">ADS1115</text>
+
+  <!-- STEMMA sockets -->
+  <rect class="sock" x="300" y="150" width="44" height="76" rx="4"/>
+  <rect class="sock" x="716" y="234" width="44" height="76" rx="4"/>
+  <text x="770" y="268" font-size="13" class="m">spare</text>
+  <text x="770" y="284" font-size="13" class="m">socket</text>
+
+  <!-- STEMMA cable to ESP32 -->
+  <path d="M300 188 H250" stroke="var(--muted-foreground)" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <text x="30" y="160" font-size="16" class="t b">STEMMA QT cable</text>
+  <text x="30" y="182" font-size="14" class="m">plugs in here, loose ends</text>
+  <text x="30" y="200" font-size="14" class="m">push onto the ESP32:</text>
+  <text x="30" y="224" font-size="14" class="t">3.3V and GND</text>
+  <text x="30" y="244" font-size="14" class="t">SDA → GPIO13</text>
+  <text x="30" y="264" font-size="14" class="t">SCL → GPIO16</text>
+
+  <!-- top row: screw terminals over A+ A3 A2 | A1 A0 A- -->
+  <rect class="term" x="412" y="92" width="118" height="58" rx="3"/>
+  <rect class="term" x="531" y="92" width="118" height="58" rx="3"/>
+  <g class="screw">
+    <circle cx="431" cy="118" r="11"/><circle cx="471" cy="118" r="11"/><circle cx="511" cy="118" r="11"/>
+    <circle cx="551" cy="118" r="11"/><circle cx="591" cy="118" r="11"/><circle cx="631" cy="118" r="11"/>
+  </g>
+  <g font-size="15" text-anchor="middle" class="t b">
+    <text x="431" y="174">A+</text><text x="471" y="174">A3</text><text x="511" y="174">A2</text>
+    <text x="551" y="174">A1</text><text x="591" y="174">A0</text><text x="631" y="174">A–</text>
+  </g>
+  <!-- wires out of the top -->
+  <path class="stub" d="M471 92 V62 M511 92 V62 M551 92 V62 M591 92 V62"/>
+  <g font-size="14" text-anchor="middle">
+    <text x="471" y="52" class="m">spare</text>
+    <text x="511" y="52" class="t b">S3</text>
+    <text x="551" y="52" class="t b">S2</text>
+    <text x="591" y="52" class="t b">S1</text>
+  </g>
+
+  <!-- bottom row: bare pads -->
+  <g font-size="13" text-anchor="middle" class="t b">
+    <text x="431" y="308">VIN</text><text x="471" y="308">GND</text><text x="511" y="308">SCL</text>
+    <text x="551" y="308">SDA</text><text x="591" y="308">ADDR</text><text x="631" y="308">ALRT</text>
+  </g>
+  <g class="pad">
+    <circle cx="431" cy="330" r="9"/><circle cx="471" cy="330" r="9"/><circle cx="511" cy="330" r="9"/>
+    <circle cx="551" cy="330" r="9"/><circle cx="591" cy="330" r="9"/><circle cx="631" cy="330" r="9"/>
+  </g>
+
+  <!-- notes -->
+  <g font-size="15">
+    <text x="30" y="410" class="t"><tspan class="b">S1, S2, S3:</tspan> wire from that sensor's SIG terminal block, through its 1 kΩ resistor.</text>
+    <text x="30" y="436" class="t"><tspan class="b">A+ and A– screws:</tspan> leave empty.</text>
+    <text x="30" y="462" class="t"><tspan class="b">Bottom row (VIN to ALRT):</tspan> leave empty. The cable carries power and data.</text>
+    <text x="30" y="488" class="t"><tspan class="b">4 corner holes:</tspan> mount on M2.5 nylon standoffs to the back plate.</text>
+  </g>
+</svg>
+</div>
+</body>
+</html>
